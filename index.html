@@ -777,21 +777,6 @@
       }
     }
 
-    /* Precision Project Mockup Card Clipping: eliminates corner pixel bleed & enforces hardware-isolated boundary on hover */
-    .project-preview-frame {
-      position: relative;
-      border-radius: 0.75rem;
-      overflow: hidden;
-      isolation: isolate;
-      -webkit-mask-image: -webkit-radial-gradient(white, black);
-      mask-image: radial-gradient(white, black);
-      transform: translateZ(0);
-    }
-    .project-browser-bar {
-      border-top-left-radius: 0.75rem;
-      border-top-right-radius: 0.75rem;
-      overflow: hidden;
-    }
     .project-img-container {
       border-bottom-left-radius: 0.75rem;
       border-bottom-right-radius: 0.75rem;
