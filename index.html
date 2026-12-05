@@ -605,16 +605,6 @@
       will-change: auto !important;
     }
 
-    /* Motion Sensitivity Compliance (WCAG 2.1 AAA) */
-    @media (prefers-reduced-motion: reduce) {
-      .coverflow-stage {
-        perspective: none !important;
-      }
-      .coverflow-card {
-        transition: none !important;
-      }
-    }
-
 
     :root {
       --bg-base: #07090e;
@@ -674,6 +664,24 @@
         animation: none !important;
         transform: none !important;
       }
+      .coverflow-stage {
+        perspective: none !important;
+      }
+      .coverflow-card {
+        transition: none !important;
+      }
+    }
+    html.reduced-motion *,
+    html.reduced-motion *::before,
+    html.reduced-motion *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+    html.reduced-motion .animate-marquee {
+      animation: none !important;
+      transform: none !important;
     }
 
     body {
