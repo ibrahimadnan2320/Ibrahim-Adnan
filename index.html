@@ -645,8 +645,10 @@
       background: rgba(0, 240, 255, 0.3);
       border-radius: 9999px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(0, 240, 255, 0.6);
+    @media (hover: hover) {
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 240, 255, 0.6);
+      }
     }
 
     [id] {
