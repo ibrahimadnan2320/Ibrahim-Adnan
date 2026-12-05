@@ -902,7 +902,6 @@
       -webkit-overflow-scrolling: touch;
       touch-action: pan-y;
       isolation: isolate;
-      will-change: opacity, transform;
       transform: translateZ(0);
       backface-visibility: hidden;
     }
@@ -913,6 +912,7 @@
     #cert-modal.modal-active {
       opacity: 1;
       pointer-events: auto;
+      will-change: opacity, transform;
     }
 
     /* Three.js canvas container isolated to dedicated compositor layer */
