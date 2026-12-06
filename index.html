@@ -1105,6 +1105,8 @@
 
     /* Cellular Data Saver Mode (CSS Media Queries Level 4 / User Data Saver Preference) */
     @media (prefers-reduced-data: reduce) {
+      #canvas-container,
+      #coverflow-glow,
       .ambient-well {
         display: none !important;
       }
@@ -1114,6 +1116,8 @@
         transition: none !important;
       }
     }
+    html.reduced-data #canvas-container,
+    html.reduced-data #coverflow-glow,
     html.reduced-data .ambient-well {
       display: none !important;
     }
