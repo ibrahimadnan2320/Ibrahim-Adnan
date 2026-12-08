@@ -1162,7 +1162,7 @@
           <i id="modal-icon" class="fa-solid fa-certificate text-cyber-accent text-sm" aria-hidden="true"></i>
           <span id="modal-title" class="font-mono text-xs sm:text-sm text-[var(--text-main)] font-bold">Modal Viewer</span>
         </div>
-        <button onclick="closeCertModal()" aria-label="Close certificate modal" class="w-9 h-9 sm:w-8 sm:h-8 rounded-lg crystal-card flex items-center justify-center text-[var(--text-muted)] hover:text-cyber-accent transition">
+        <button type="button" onclick="closeCertModal()" aria-label="Close certificate modal" class="w-9 h-9 sm:w-8 sm:h-8 rounded-lg crystal-card flex items-center justify-center text-[var(--text-muted)] hover:text-cyber-accent transition">
           <i class="fa-solid fa-xmark text-sm" aria-hidden="true"></i>
         </button>
       </div>
@@ -1976,12 +1976,12 @@
       <div class="coverflow-wrapper relative px-2 sm:px-6">
         
         <!-- Left Navigation Arrow -->
-        <button id="coverflow-prev" aria-label="Previous Project" aria-keyshortcuts="ArrowLeft" title="Previous Project (Left Arrow Key ←)" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-black/70 backdrop-blur-md text-white hover:bg-cyber-accent hover:text-black hover:border-cyber-accent transition duration-300 flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.6)] active:scale-90">
+        <button id="coverflow-prev" type="button" aria-label="Previous Project" aria-keyshortcuts="ArrowLeft" title="Previous Project (Left Arrow Key ←)" class="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-black/70 backdrop-blur-md text-white hover:bg-cyber-accent hover:text-black hover:border-cyber-accent transition duration-300 flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.6)] active:scale-90">
           <i class="fa-solid fa-chevron-left text-sm sm:text-base" aria-hidden="true"></i>
         </button>
 
         <!-- Right Navigation Arrow -->
-        <button id="coverflow-next" aria-label="Next Project" aria-keyshortcuts="ArrowRight" title="Next Project (Right Arrow Key →)" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-black/70 backdrop-blur-md text-white hover:bg-cyber-accent hover:text-black hover:border-cyber-accent transition duration-300 flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.6)] active:scale-90">
+        <button id="coverflow-next" type="button" aria-label="Next Project" aria-keyshortcuts="ArrowRight" title="Next Project (Right Arrow Key →)" class="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-40 w-11 h-11 sm:w-12 sm:h-12 rounded-full border border-white/15 bg-black/70 backdrop-blur-md text-white hover:bg-cyber-accent hover:text-black hover:border-cyber-accent transition duration-300 flex items-center justify-center shadow-[0_0_20px_rgba(0,0,0,0.6)] active:scale-90">
           <i class="fa-solid fa-chevron-right text-sm sm:text-base" aria-hidden="true"></i>
         </button>
 
@@ -3041,7 +3041,7 @@
             <div class="flex items-center gap-2">
               ${actionLinksHtml}
             </div>
-            <button onclick="closeCertModal()" class="px-3.5 py-2 rounded-xl crystal-card text-xs font-mono text-[var(--text-muted)] hover:text-white transition">
+            <button type="button" onclick="closeCertModal()" class="px-3.5 py-2 rounded-xl crystal-card text-xs font-mono text-[var(--text-muted)] hover:text-white transition">
               CLOSE
             </button>
           </div>
