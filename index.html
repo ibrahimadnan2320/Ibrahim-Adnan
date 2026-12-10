@@ -3136,6 +3136,7 @@
 
     if (!isTouch) {
       document.addEventListener('mousemove', (e) => {
+        if (!threeRunning || document.hidden) return;
         targetX = (e.clientX - window.innerWidth / 2) * 0.0006;
         targetY = (e.clientY - window.innerHeight / 2) * 0.0006;
       }, { passive: true });
