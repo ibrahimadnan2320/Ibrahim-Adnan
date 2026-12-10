@@ -3264,8 +3264,13 @@
       }
     }
     window.addEventListener('resize', onCanvasResize, { passive: true });
+    let orientationTimer = null;
     window.addEventListener('orientationchange', () => {
-      setTimeout(updateCanvasSize, 100);
+      if (orientationTimer) clearTimeout(orientationTimer);
+      orientationTimer = setTimeout(() => {
+        orientationTimer = null;
+        updateCanvasSize();
+      }, 100);
     }, { passive: true });
       } catch (err) {
         console.warn('WebGL initialization gracefully bypassed:', err);
