@@ -3227,16 +3227,17 @@
       }
     });
 
-    /* Clean up WebGL GPU buffers & context on page unload (prevents mobile VRAM retention) */
-    window.addEventListener('beforeunload', () => {
+    /* Clean up WebGL GPU buffers on non-persisted pagehide (preserves browser bfcache) */
+    window.addEventListener('pagehide', (e) => {
       stopThree();
+      if (e.persisted) return;
       coreGeo.dispose();
       wireframeMaterial.dispose();
       particlesGeometry.dispose();
       particlesMaterial.dispose();
       renderer.dispose();
       if (renderer.forceContextLoss) renderer.forceContextLoss();
-    }, { once: true });
+    });
 
     /* Resize & orientation handler: syncs projection matrix on dimension or orientation shifts */
     let lastWidth = window.innerWidth;
