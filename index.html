@@ -2731,18 +2731,19 @@
        Activates html.low-end mode (disables heavy blur shaders,
        curtails WebGL draw calls, and bypasses cursor RAF loops).
        ========================================================= */
-    const isTouch = window.matchMedia('(pointer: coarse)').matches;
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isLowEnd = (
+    const deviceCaps = window.__deviceCaps || {};
+    const isTouch = Boolean(deviceCaps.isTouch ?? window.matchMedia('(pointer: coarse)').matches);
+    const prefersReducedMotion = Boolean(deviceCaps.prefersReducedMotion ?? window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const prefersReducedData = Boolean(deviceCaps.prefersReducedData ?? (window.matchMedia('(prefers-reduced-data: reduce)').matches || (navigator.connection && navigator.connection.saveData === true)));
+    const isLowEnd = Boolean(deviceCaps.isLowEnd ?? (
       (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
       (navigator.deviceMemory && navigator.deviceMemory <= 3) ||
       (navigator.connection && (navigator.connection.saveData === true || navigator.connection.effectiveType === 'slow-2g' || navigator.connection.effectiveType === '2g')) ||
-      /Opera Mini|IEMobile|Android 4|Android 5|Android 6/i.test(navigator.userAgent)
-    );
+      /Opera Mini|IEMobile|Android 4|Android 5|Android 6/i.test(navigator.userAgent) ||
+      prefersReducedData
+    ));
     /* Mid-tier: touch devices that aren't flagged as truly low-end (e.g. modern phones/tablets) */
-    const isMidTier = isTouch && !isLowEnd;
-    if (isLowEnd) document.documentElement.classList.add('low-end');
-    if (isMidTier) document.documentElement.classList.add('mid-tier');
+    const isMidTier = Boolean(deviceCaps.isMidTier ?? (isTouch && !isLowEnd));
 
     /* Battery-Aware Power Throttling: dynamically conserve power on low unplugged mobile batteries */
     if ('getBattery' in navigator) {
@@ -3074,7 +3075,6 @@
     let currentScrollProgress = 0;
     let threeRunning = false;
     let scrollTicking = false;
-    const prefersReducedData = window.matchMedia('(prefers-reduced-data: reduce)').matches;
 
     if (typeof THREE !== 'undefined' && container) {
       try {
