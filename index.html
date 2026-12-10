@@ -32,6 +32,13 @@
         if (isMidTier) document.documentElement.classList.add('mid-tier');
         if (prefersReducedMotion) document.documentElement.classList.add('reduced-motion');
         if (prefersReducedData) document.documentElement.classList.add('reduced-data');
+        window.__deviceCaps = {
+          isTouch: isTouch,
+          prefersReducedMotion: prefersReducedMotion,
+          prefersReducedData: prefersReducedData,
+          isLowEnd: isLowEnd,
+          isMidTier: isMidTier
+        };
       } catch (e) {}
     })();
   </script>
