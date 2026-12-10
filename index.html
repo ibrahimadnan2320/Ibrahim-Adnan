@@ -3218,11 +3218,11 @@
       startThree();
     }, false);
 
-    /* Pause when tab is hidden to eliminate idle power draw */
+    /* Pause when tab is hidden or modal obscures canvas to eliminate idle GPU draw */
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) {
         stopThree();
-      } else {
+      } else if (!certModal || !certModal.classList.contains('modal-active')) {
         startThree();
       }
     });
