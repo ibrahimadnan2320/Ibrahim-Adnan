@@ -3427,11 +3427,11 @@
       second: '2-digit'
     });
 
+    const liveClockEl = document.getElementById('live-clock');
     function updateClock() {
-      const clockEl = document.getElementById('live-clock');
-      if (clockEl) {
+      if (liveClockEl) {
         const timeStr = pktFormatter.format(new Date());
-        clockEl.textContent = `LAHORE ${timeStr} PKT`;
+        liveClockEl.textContent = `LAHORE ${timeStr} PKT`;
       }
     }
     let clockIntervalId = setInterval(updateClock, 1000);
