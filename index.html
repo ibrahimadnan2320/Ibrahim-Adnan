@@ -3428,10 +3428,13 @@
     });
 
     const liveClockEl = document.getElementById('live-clock');
+    let lastClockText = '';
     function updateClock() {
-      if (liveClockEl) {
-        const timeStr = pktFormatter.format(new Date());
-        liveClockEl.textContent = `LAHORE ${timeStr} PKT`;
+      if (!liveClockEl) return;
+      const nextText = `LAHORE ${pktFormatter.format(new Date())} PKT`;
+      if (nextText !== lastClockText) {
+        lastClockText = nextText;
+        liveClockEl.textContent = nextText;
       }
     }
     let clockIntervalId = setInterval(updateClock, 1000);
