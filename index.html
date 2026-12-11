@@ -2780,15 +2780,18 @@
     const certModal = document.getElementById('cert-modal');
     const modalTitle = document.getElementById('modal-title');
     const modalContent = document.getElementById('modal-content');
+    const modalIconEl = document.getElementById('modal-icon');
+    const modalMainEl = document.getElementById('main-content');
+    const modalNavEl = document.getElementById('navbar');
+    const modalCloseBtnEl = certModal ? certModal.querySelector('button[aria-label]') : null;
+    const modalLiveStatusEl = document.getElementById('coverflow-live-status');
     let lastActiveModalTrigger = null;
 
     function closeCertModal() {
       certModal.classList.remove('modal-active');
       document.body.style.overflow = '';
-      const mainElClose = document.getElementById('main-content');
-      const navElClose = document.getElementById('navbar');
-      if (mainElClose) mainElClose.removeAttribute('aria-hidden');
-      if (navElClose) navElClose.removeAttribute('aria-hidden');
+      if (modalMainEl) modalMainEl.removeAttribute('aria-hidden');
+      if (modalNavEl) modalNavEl.removeAttribute('aria-hidden');
       if (typeof window.resumeThree === 'function' && !document.hidden) window.resumeThree();
       setTimeout(() => {
         if (!certModal.classList.contains('modal-active')) {
@@ -2830,8 +2833,10 @@
 
     function openSingleCertModal(title, imagePath) {
       lastActiveModalTrigger = document.activeElement;
-      const modalIcon = document.getElementById('modal-icon');
-      if (modalIcon) modalIcon.className = 'fa-solid fa-certificate text-cyber-accent text-sm';
+      if (modalIconEl) {
+        modalIconEl.className = 'fa-solid fa-certificate text-cyber-accent text-sm';
+        modalIconEl.style.color = '';
+      }
       modalTitle.textContent = title;
       modalContent.innerHTML = `
         <div class="rounded-xl overflow-hidden border border-[var(--card-border)] bg-black/60 w-full flex justify-center items-center p-1 sm:p-2" style="aspect-ratio: 1024 / 724;">
@@ -2840,13 +2845,10 @@
       `;
       certModal.classList.add('modal-active');
       document.body.style.overflow = 'hidden';
-      const mainEl = document.getElementById('main-content');
-      const navEl = document.getElementById('navbar');
-      if (mainEl) mainEl.setAttribute('aria-hidden', 'true');
-      if (navEl) navEl.setAttribute('aria-hidden', 'true');
+      if (modalMainEl) modalMainEl.setAttribute('aria-hidden', 'true');
+      if (modalNavEl) modalNavEl.setAttribute('aria-hidden', 'true');
       if (typeof window.pauseThree === 'function') window.pauseThree();
-      const modalCloseBtn = certModal.querySelector('button[aria-label]');
-      if (modalCloseBtn) modalCloseBtn.focus();
+      if (modalCloseBtnEl) modalCloseBtnEl.focus();
     }
 
     const PROJECT_CASE_STUDIES = {
@@ -2961,10 +2963,9 @@
       if (!p) return;
       lastActiveModalTrigger = document.activeElement;
       
-      const modalIcon = document.getElementById('modal-icon');
-      if (modalIcon) {
-        modalIcon.className = `${p.icon} text-sm`;
-        modalIcon.style.color = p.color;
+      if (modalIconEl) {
+        modalIconEl.className = `${p.icon} text-sm`;
+        modalIconEl.style.color = p.color;
       }
       modalTitle.textContent = p.title;
 
@@ -3056,14 +3057,10 @@
       certModal.classList.add('modal-active');
       document.body.style.overflow = 'hidden';
       if (typeof window.pauseThree === 'function') window.pauseThree();
-      const liveStatus = document.getElementById('coverflow-live-status');
-      if (liveStatus) liveStatus.textContent = 'Opened case study modal: ' + p.title;
-      const mainEl = document.getElementById('main-content');
-      const navEl = document.getElementById('navbar');
-      if (mainEl) mainEl.setAttribute('aria-hidden', 'true');
-      if (navEl) navEl.setAttribute('aria-hidden', 'true');
-      const modalCloseBtn = certModal.querySelector('button[aria-label]');
-      if (modalCloseBtn) modalCloseBtn.focus();
+      if (modalLiveStatusEl) modalLiveStatusEl.textContent = 'Opened case study modal: ' + p.title;
+      if (modalMainEl) modalMainEl.setAttribute('aria-hidden', 'true');
+      if (modalNavEl) modalNavEl.setAttribute('aria-hidden', 'true');
+      if (modalCloseBtnEl) modalCloseBtnEl.focus();
     }
 
     /* ==========================================================
