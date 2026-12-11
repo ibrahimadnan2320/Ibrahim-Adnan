@@ -2830,6 +2830,11 @@
       }
     });
 
+    const HTML_ESCAPE_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => HTML_ESCAPE_MAP[ch]);
+    }
+
     function openSingleCertModal(title, imagePath) {
       lastActiveModalTrigger = document.activeElement;
       if (modalIconEl) {
@@ -2839,7 +2844,7 @@
       modalTitle.textContent = title;
       modalContent.innerHTML = `
         <div class="rounded-xl overflow-hidden border border-[var(--card-border)] bg-black/60 w-full flex justify-center items-center p-1 sm:p-2" style="aspect-ratio: 1024 / 724;">
-          <img src="${imagePath}" alt="${title}" width="1024" height="724" loading="eager" fetchpriority="high" decoding="async" class="w-full h-auto max-h-[75vh] object-contain rounded-lg" />
+          <img src="${escapeHtml(imagePath)}" alt="${escapeHtml(title)}" width="1024" height="724" loading="eager" fetchpriority="high" decoding="async" class="w-full h-auto max-h-[75vh] object-contain rounded-lg" />
         </div>
       `;
       certModal.classList.add('modal-active');
@@ -2972,7 +2977,7 @@
       if (p.image) {
         imageHtml = `
           <div class="relative w-full rounded-xl overflow-hidden border border-white/10 bg-black/80 mb-5 flex items-center justify-center shadow-lg" style="aspect-ratio: 1024 / 508;">
-            <img src="${p.image}" alt="${p.title}" width="1024" height="508" loading="eager" fetchpriority="high" decoding="async" class="w-full h-full object-contain object-center" />
+            <img src="${escapeHtml(p.image)}" alt="${escapeHtml(p.title)}" width="1024" height="508" loading="eager" fetchpriority="high" decoding="async" class="w-full h-full object-contain object-center" />
           </div>
         `;
       }
