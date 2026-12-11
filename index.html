@@ -3372,6 +3372,7 @@
     }
 
     async function copyToClipboard(text, customMessage) {
+      if (!text) return false;
       let copied = false;
       // 1. Try Modern Async Clipboard API
       if (navigator.clipboard && window.isSecureContext) {
@@ -3398,6 +3399,7 @@
           input.select();
           input.setSelectionRange(0, 99999);
           copied = document.execCommand('copy');
+          input.blur();
           input.remove();
         } catch (err) {
           copied = false;
