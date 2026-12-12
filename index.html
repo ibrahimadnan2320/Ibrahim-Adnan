@@ -3468,6 +3468,7 @@
     }
     recalculateMaxScroll();
     let isNavbarHidden = false;
+    let lastRenderedProgress = -1;
 
     if (backToTopBtn) {
       backToTopBtn.addEventListener('click', () => {
@@ -3486,7 +3487,8 @@
           const currentScrollY = window.scrollY;
           if (maxScroll <= 1) recalculateMaxScroll();
           scrollProgress = maxScroll > 0 ? currentScrollY / maxScroll : 0;
-          if (scrollProgressBar) {
+          if (scrollProgressBar && (Math.abs(scrollProgress - lastRenderedProgress) >= 0.0005 || scrollProgress === 0 || scrollProgress === 1)) {
+            lastRenderedProgress = scrollProgress;
             scrollProgressBar.style.transform = `scaleX(${scrollProgress})`;
           }
 
