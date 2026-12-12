@@ -3628,25 +3628,25 @@
     /* ==========================================================
        SMOOTH NAVIGATION LINK SCROLLING
        ========================================================= */
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', function(e) {
-        const targetId = this.getAttribute('href');
-        if (targetId === '#' || targetId === '#top') {
-          e.preventDefault();
-          window.scrollTo({ top: 0, behavior: (prefersReducedMotion || isLowEnd) ? 'auto' : 'smooth' });
-          return;
+    document.addEventListener('click', (e) => {
+      const anchor = e.target && e.target.closest('a[href^="#"]');
+      if (!anchor) return;
+      const targetId = anchor.getAttribute('href');
+      if (targetId === '#' || targetId === '#top') {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: (prefersReducedMotion || isLowEnd) ? 'auto' : 'smooth' });
+        return;
+      }
+      if (!targetId || targetId.length < 2) return;
+      const targetElement = document.getElementById(targetId.slice(1));
+      if (targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({ behavior: (prefersReducedMotion || isLowEnd) ? 'auto' : 'smooth' });
+        if (!targetElement.hasAttribute('tabindex')) {
+          targetElement.setAttribute('tabindex', '-1');
         }
-        if (!targetId) return;
-        const targetElement = document.querySelector(targetId);
-        if (targetElement) {
-          e.preventDefault();
-          targetElement.scrollIntoView({ behavior: (prefersReducedMotion || isLowEnd) ? 'auto' : 'smooth' });
-          if (!targetElement.hasAttribute('tabindex')) {
-            targetElement.setAttribute('tabindex', '-1');
-          }
-          targetElement.focus({ preventScroll: true });
-        }
-      });
+        targetElement.focus({ preventScroll: true });
+      }
     });
 
     /* ==========================================================
