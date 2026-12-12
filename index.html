@@ -3559,11 +3559,12 @@
         }
       }, { passive: true });
 
+      let isCursorHovered = false;
       document.addEventListener('mouseover', (e) => {
-        if (e.target && e.target.closest('a, button, input, [role="button"]')) {
-          document.body.classList.add('cursor-hover');
-        } else {
-          document.body.classList.remove('cursor-hover');
+        const shouldHover = Boolean(e.target && e.target.closest('a, button, input, [role="button"]'));
+        if (shouldHover !== isCursorHovered) {
+          isCursorHovered = shouldHover;
+          document.body.classList.toggle('cursor-hover', shouldHover);
         }
       }, { passive: true });
 
