@@ -3510,7 +3510,16 @@
     }, { passive: true });
 
     /* Recalculate maxScroll on resize, load, and orientation changes to prevent layout read lag */
-    window.addEventListener('resize', recalculateMaxScroll, { passive: true });
+    let maxScrollResizeRAF = null;
+    function scheduleRecalculateMaxScroll() {
+      if (!maxScrollResizeRAF) {
+        maxScrollResizeRAF = requestAnimationFrame(() => {
+          recalculateMaxScroll();
+          maxScrollResizeRAF = null;
+        });
+      }
+    }
+    window.addEventListener('resize', scheduleRecalculateMaxScroll, { passive: true });
     window.addEventListener('load', recalculateMaxScroll, { passive: true });
     window.addEventListener('orientationchange', recalculateMaxScroll, { passive: true });
 
