@@ -3752,6 +3752,7 @@
       }, { passive: true });
 
       heroCard.addEventListener('mousemove', (e) => {
+        if (scrollTicking) return;
         if (!heroRect) heroRect = heroCard.getBoundingClientRect();
         tiltClientX = e.clientX;
         tiltClientY = e.clientY;
