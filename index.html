@@ -3797,6 +3797,7 @@
 
           if (entry.isIntersecting) {
             counterObserver.unobserve(el);
+            if (!Number.isFinite(target)) return;
 
             if (prefersReducedMotion || isLowEnd) {
               el.textContent = target;
