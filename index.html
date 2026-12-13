@@ -4464,6 +4464,16 @@
     let cachedWaLink = null;
     let cachedEmailLink = null;
     let cachedWaButtons = null;
+    const WA_TEMPLATES = {
+      role: 'Hi Ibrahim, I came across your engineering portfolio and would like to discuss a Software Engineering opportunity.',
+      qa: 'Hi Ibrahim, I reviewed your profile and would like to discuss a Software Quality Assurance (SQA) engagement.',
+      project: 'Hi Ibrahim, I have a web platform project and would like to collaborate with you.'
+    };
+    const EMAIL_SUBJECTS = {
+      role: 'Software Engineering Opportunity - Ibrahim Adnan',
+      qa: 'SQA & Quality Assurance Engagement - Ibrahim Adnan',
+      project: 'Web Platform Development Project - Ibrahim Adnan'
+    };
 
     function setWhatsAppTopic(topic) {
       if (!cachedWaLink) cachedWaLink = document.getElementById('whatsapp-link');
@@ -4472,26 +4482,14 @@
       const waLink = cachedWaLink;
       const emailLink = cachedEmailLink;
       const buttons = cachedWaButtons;
-      
-      const templates = {
-        role: 'Hi Ibrahim, I came across your engineering portfolio and would like to discuss a Software Engineering opportunity.',
-        qa: 'Hi Ibrahim, I reviewed your profile and would like to discuss a Software Quality Assurance (SQA) engagement.',
-        project: 'Hi Ibrahim, I have a web platform project and would like to collaborate with you.'
-      };
 
-      const emailSubjects = {
-        role: 'Software Engineering Opportunity - Ibrahim Adnan',
-        qa: 'SQA & Quality Assurance Engagement - Ibrahim Adnan',
-        project: 'Web Platform Development Project - Ibrahim Adnan'
-      };
-
-      const text = templates[topic] || templates.role;
+      const text = WA_TEMPLATES[topic] || WA_TEMPLATES.role;
       if (waLink) {
         waLink.href = `https://wa.me/923218470572?text=${encodeURIComponent(text)}`;
       }
 
       if (emailLink) {
-        const subject = emailSubjects[topic] || emailSubjects.role;
+        const subject = EMAIL_SUBJECTS[topic] || EMAIL_SUBJECTS.role;
         emailLink.href = `mailto:ibrahimadnan2320@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
       }
 
