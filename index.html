@@ -3656,9 +3656,12 @@
     const mobileMenuIcon = document.getElementById('mobile-menu-icon');
     const mobileNavMenu = document.getElementById('mobile-nav-menu');
 
+    let isMobileMenuOpen = false;
     function toggleMobileMenu(forceClose = false) {
       if (!mobileNavMenu || !mobileMenuBtn) return;
-      const willOpen = forceClose ? false : mobileNavMenu.classList.contains('hidden');
+      const willOpen = forceClose ? false : !isMobileMenuOpen;
+      if (willOpen === isMobileMenuOpen) return;
+      isMobileMenuOpen = willOpen;
       if (willOpen) {
         mobileNavMenu.classList.remove('hidden');
         mobileMenuBtn.setAttribute('aria-expanded', 'true');
@@ -3681,29 +3684,27 @@
     }
 
     if (mobileNavMenu) {
-      mobileNavMenu.querySelectorAll('a').forEach((link) => {
-        link.addEventListener('click', () => toggleMobileMenu(true));
+      mobileNavMenu.addEventListener('click', (e) => {
+        if (e.target && e.target.closest('a')) toggleMobileMenu(true);
       });
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && mobileNavMenu && !mobileNavMenu.classList.contains('hidden')) {
+      if (e.key === 'Escape' && isMobileMenuOpen) {
         toggleMobileMenu(true);
         if (mobileMenuBtn) mobileMenuBtn.focus();
       }
     });
 
     window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
-      if (e.matches && mobileNavMenu && !mobileNavMenu.classList.contains('hidden')) {
+      if (e.matches && isMobileMenuOpen) {
         toggleMobileMenu(true);
       }
     });
 
     document.addEventListener('click', (e) => {
-      if (mobileNavMenu && !mobileNavMenu.classList.contains('hidden')) {
-        if (navbar && !navbar.contains(e.target)) {
-          toggleMobileMenu(true);
-        }
+      if (isMobileMenuOpen && navbar && !navbar.contains(e.target)) {
+        toggleMobileMenu(true);
       }
     });
 
