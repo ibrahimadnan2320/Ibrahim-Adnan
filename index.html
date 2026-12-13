@@ -3716,10 +3716,13 @@
     const trackedSections = document.querySelectorAll('section[id]');
 
     if ('IntersectionObserver' in window && trackedSections.length > 0) {
+      let lastActiveSectionId = '';
       const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const id = entry.target.getAttribute('id');
+            if (!id || id === lastActiveSectionId) return;
+            lastActiveSectionId = id;
             navAnchors.forEach((a) => {
               const href = a.getAttribute('href');
               if (href === `#${id}`) {
