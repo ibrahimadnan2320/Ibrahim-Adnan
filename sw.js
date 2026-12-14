@@ -53,10 +53,17 @@ async function trimCache(cacheName, maxItems) {
     const cache = await caches.open(cacheName);
     const keys = await cache.keys();
     if (keys.length > maxItems) {
-      await cache.delete(keys[0]);
-      await trimCache(cacheName, maxItems);
+      await Promise.all(keys.slice(0, keys.length - maxItems).map((key) => cache.delete(key)));
     }
   } catch (e) {}
+}
+
+function isCacheableResponse(response) {
+  if (!response) return false;
+  if (response.type === 'opaque') return true;
+  if (response.status !== 200) return false;
+  const cacheControl = response.headers.get('cache-control') || '';
+  return !cacheControl.includes('no-store');
 }
 
 self.addEventListener('fetch', (event) => {
@@ -64,15 +71,19 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
+  if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
 
   // HTML navigation: Network-first strategy with cache fallback
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
         .then((networkResponse) => {
-          if (networkResponse && networkResponse.status === 200) {
+          if (isCacheableResponse(networkResponse)) {
             const clone = networkResponse.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(request, clone));
+            caches.open(CACHE_NAME).then((cache) => {
+              cache.put(request, clone);
+              trimCache(CACHE_NAME, MAX_CACHE_ITEMS);
+            });
           }
           return networkResponse;
         })
@@ -87,7 +98,7 @@ self.addEventListener('fetch', (event) => {
       caches.match(request).then((cachedResponse) => {
         const fetchPromise = fetch(request)
           .then((networkResponse) => {
-            if (networkResponse && networkResponse.status === 200) {
+            if (isCacheableResponse(networkResponse)) {
               const clone = networkResponse.clone();
               caches.open(CACHE_NAME).then((cache) => {
                 cache.put(request, clone);
@@ -113,7 +124,7 @@ self.addEventListener('fetch', (event) => {
       caches.match(request).then((cachedResponse) => {
         const fetchPromise = fetch(request)
           .then((networkResponse) => {
-            if (networkResponse && (networkResponse.status === 200 || networkResponse.type === 'opaque')) {
+            if (isCacheableResponse(networkResponse)) {
               const clone = networkResponse.clone();
               caches.open(CACHE_NAME).then((cache) => {
                 cache.put(request, clone);
