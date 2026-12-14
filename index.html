@@ -3976,46 +3976,54 @@
        Filters skills by category and keyword with fluid transition states.
        ========================================================= */
     let currentSkillFilter = 'all';
+    const skillSearchInputEl = document.getElementById('skill-search-input');
+    const skillEmptyStateEl = document.getElementById('skills-empty-state');
+    const skillClearBtnEl = document.getElementById('skill-search-clear');
+    const skillFilterBtns = document.querySelectorAll('.skill-filter-btn');
+    const skillCardIndex = Array.from(document.querySelectorAll('.skill-card-item'), (card) => ({
+      el: card,
+      cats: (card.getAttribute('data-category') || '').split(' ').filter(Boolean),
+      text: card.textContent.toLowerCase(),
+      visible: true
+    }));
 
     function applySkillFilters() {
-      const searchInput = document.getElementById('skill-search-input');
-      const query = (searchInput ? searchInput.value : '').toLowerCase().trim();
-      const cards = document.querySelectorAll('.skill-card-item');
-      const emptyState = document.getElementById('skills-empty-state');
-      const clearBtn = document.getElementById('skill-search-clear');
+      const query = (skillSearchInputEl ? skillSearchInputEl.value : '').toLowerCase().trim();
 
-      if (clearBtn) {
-        clearBtn.classList.toggle('hidden', query.length === 0);
+      if (skillClearBtnEl) {
+        skillClearBtnEl.classList.toggle('hidden', query.length === 0);
       }
 
       let visibleCount = 0;
 
-      cards.forEach(card => {
-        const cardCat = card.getAttribute('data-category') || '';
-        const cardText = card.textContent.toLowerCase();
-        const matchesCategory = currentSkillFilter === 'all' || cardCat.split(' ').includes(currentSkillFilter);
-        const matchesQuery = query === '' || cardText.includes(query);
+      for (let i = 0; i < skillCardIndex.length; i++) {
+        const item = skillCardIndex[i];
+        const matchesCategory = currentSkillFilter === 'all' || item.cats.includes(currentSkillFilter);
+        const matchesQuery = query === '' || item.text.includes(query);
+        const shouldShow = matchesCategory && matchesQuery;
 
-        if (matchesCategory && matchesQuery) {
-          card.style.display = 'flex';
-          card.style.opacity = '1';
-          card.style.transform = 'scale(1)';
+        if (shouldShow) {
+          item.el.style.display = 'flex';
+          item.el.style.opacity = '1';
+          item.el.style.transform = 'scale(1)';
+          item.visible = true;
           visibleCount++;
         } else {
-          card.style.display = 'none';
-          card.style.opacity = '0';
-          card.style.transform = 'scale(0.95)';
+          item.el.style.display = 'none';
+          item.el.style.opacity = '0';
+          item.el.style.transform = 'scale(0.95)';
+          item.visible = false;
         }
-      });
+      }
 
-      if (emptyState) {
-        emptyState.classList.toggle('hidden', visibleCount > 0);
+      if (skillEmptyStateEl) {
+        skillEmptyStateEl.classList.toggle('hidden', visibleCount > 0);
       }
     }
 
     function filterSkills(category) {
       currentSkillFilter = category;
-      const buttons = document.querySelectorAll('.skill-filter-btn');
+      const buttons = skillFilterBtns;
 
       buttons.forEach(btn => {
         const isTarget = btn.getAttribute('data-filter') === category;
