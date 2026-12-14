@@ -4080,6 +4080,19 @@
 
       if (!stage || cards.length === 0) return;
 
+      const CARD_THEMES = [
+        { border: '#00f0ff', glow: 'rgba(0, 240, 255, 0.55)' },
+        { border: '#10b981', glow: 'rgba(16, 185, 129, 0.55)' },
+        { border: '#ef4444', glow: 'rgba(239, 68, 68, 0.55)' }
+      ];
+      const GLOW_GRADIENTS = [
+        'linear-gradient(90deg, rgba(0,240,255,0.45), rgba(6,182,212,0.5), rgba(0,240,255,0.45))',
+        'linear-gradient(90deg, rgba(16,185,129,0.45), rgba(52,211,153,0.5), rgba(16,185,129,0.45))',
+        'linear-gradient(90deg, rgba(239,68,68,0.45), rgba(248,113,113,0.5), rgba(239,68,68,0.45))'
+      ];
+      const glowEl = document.getElementById('coverflow-glow');
+      const liveStatus = document.getElementById('coverflow-live-status');
+      const cardTitles = Array.from(cards, (card) => card.querySelector('h3')?.textContent?.trim() || '');
       const cardFocusablesMap = new Map();
       cards.forEach(card => cardFocusablesMap.set(card, card.querySelectorAll('a, button')));
 
@@ -4120,12 +4133,6 @@
               el.setAttribute('tabindex', '-1');
             }
           });
-
-          const CARD_THEMES = [
-            { border: '#00f0ff', glow: 'rgba(0, 240, 255, 0.55)' },
-            { border: '#10b981', glow: 'rgba(16, 185, 129, 0.55)' },
-            { border: '#ef4444', glow: 'rgba(239, 68, 68, 0.55)' }
-          ];
 
           if (diff === 0) {
             // Active Center Card: significantly enlarged focal hero
@@ -4209,14 +4216,8 @@
         });
 
         // Dynamic Ambient Glow Color per active card
-        const glowEl = document.getElementById('coverflow-glow');
         if (glowEl) {
-          const glowGradients = [
-            'linear-gradient(90deg, rgba(0,240,255,0.45), rgba(6,182,212,0.5), rgba(0,240,255,0.45))',
-            'linear-gradient(90deg, rgba(16,185,129,0.45), rgba(52,211,153,0.5), rgba(16,185,129,0.45))',
-            'linear-gradient(90deg, rgba(239,68,68,0.45), rgba(248,113,113,0.5), rgba(239,68,68,0.45))'
-          ];
-          glowEl.style.background = glowGradients[currentIndex] || glowGradients[0];
+          glowEl.style.background = GLOW_GRADIENTS[currentIndex] || GLOW_GRADIENTS[0];
         }
 
         // Update Dots
@@ -4233,10 +4234,8 @@
         });
 
         // Announce slide change to assistive technologies
-        const liveStatus = document.getElementById('coverflow-live-status');
         if (liveStatus && cards[currentIndex]) {
-          const title = cards[currentIndex].querySelector('h3')?.textContent?.trim() || '';
-          liveStatus.textContent = `Showing project ${currentIndex + 1} of ${total}: ${title}`;
+          liveStatus.textContent = `Showing project ${currentIndex + 1} of ${total}: ${cardTitles[currentIndex]}`;
         }
       }
 
