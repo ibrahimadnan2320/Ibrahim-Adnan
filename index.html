@@ -4002,17 +4002,17 @@
         const matchesQuery = query === '' || item.text.includes(query);
         const shouldShow = matchesCategory && matchesQuery;
 
+        if (shouldShow) visibleCount++;
+        if (shouldShow === item.visible) continue;
+        item.visible = shouldShow;
         if (shouldShow) {
           item.el.style.display = 'flex';
           item.el.style.opacity = '1';
           item.el.style.transform = 'scale(1)';
-          item.visible = true;
-          visibleCount++;
         } else {
           item.el.style.display = 'none';
           item.el.style.opacity = '0';
           item.el.style.transform = 'scale(0.95)';
-          item.visible = false;
         }
       }
 
