@@ -4442,11 +4442,19 @@
         startAutoRotate();
       }
 
+      function getCoverflowBreakpoint(w) {
+        return w < 480 ? 0 : (w < 768 ? 1 : (w < 1024 ? 2 : 3));
+      }
+      let lastCoverflowBp = getCoverflowBreakpoint(window.innerWidth);
       let coverflowResizeRAF = null;
       window.addEventListener('resize', () => {
         if (coverflowResizeRAF) cancelAnimationFrame(coverflowResizeRAF);
         coverflowResizeRAF = requestAnimationFrame(() => {
-          updateCoverflow();
+          const nextBp = getCoverflowBreakpoint(window.innerWidth);
+          if (nextBp !== lastCoverflowBp) {
+            lastCoverflowBp = nextBp;
+            updateCoverflow();
+          }
           coverflowResizeRAF = null;
         });
       }, { passive: true });
