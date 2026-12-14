@@ -4106,8 +4106,7 @@
         const isMobile = window.innerWidth < 768;
         const isSmallMobile = window.innerWidth < 480;
         const isTablet = window.innerWidth >= 768 && window.innerWidth < 1024;
-        const isLowEndDevice = document.documentElement.classList.contains('low-end') || 
-                               window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const isLowEndDevice = prefersReducedMotion || document.documentElement.classList.contains('low-end');
 
         // Calibrated overlapping stacked deck geometry: active card dead-center, flanking cards cleanly separated
         const xStep = isSmallMobile ? 22 : (isMobile ? 24 : (isTablet ? 48 : 58));
@@ -4345,7 +4344,6 @@
           return;
         }
 
-        const projectsSection = document.getElementById('projects');
         if (!projectsSection) return;
 
         // Check if focus is anywhere inside #projects or if carousel is observed in viewport
@@ -4366,6 +4364,7 @@
       });
 
       stage.addEventListener('touchstart', (e) => {
+        clearTimeout(hoverFocusTimer);
         startX = e.touches[0].clientX;
         currentX = startX;
         isDragging = true;
