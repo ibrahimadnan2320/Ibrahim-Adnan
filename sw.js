@@ -4,7 +4,7 @@
    stale-while-revalidate asset caching for PWA performance.
    ========================================================= */
 
-const CACHE_NAME = 'ibrahim-adnan-v42';
+const CACHE_NAME = 'ibrahim-adnan-v43';
 const MAX_CACHE_ITEMS = 50;
 const PRECACHE_ASSETS = [
   '/',
@@ -12,11 +12,7 @@ const PRECACHE_ASSETS = [
   '/manifest.json',
   '/profile.png',
   '/mak-and-sons.png',
-  '/iqra-academy.png',
-  '/CodeWingz_Internship_Certificate.jpg',
-  '/BigBrains-Certificate-BB-F6ADD430C125.jpg',
-  '/InShot_20260903_195145647.jpg',
-  '/Grow Online - Practical Digital Marketing.jpg'
+  '/iqra-academy.png'
 ];
 
 self.addEventListener('install', (event) => {
